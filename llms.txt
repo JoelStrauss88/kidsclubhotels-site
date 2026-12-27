@@ -11,13 +11,13 @@
 
 ## Key pages
 
-- Search / full hotel index (filter by country, region, budget, activity, airport): /index.html
-- About the site and data methodology: /about.html
-- Regional hubs: /regions/austrian-alps.html, /regions/austrian-lakes.html, /regions/dolomites-south-tyrol.html, /regions/italian-alps-trentino.html, /regions/adriatic-coast-italy.html, /regions/austrian-alps-salzburg.html, /regions/austrian-alps-styria.html
-- Individual hotel profiles (kids'-club hours, age range, staff language, nearest airport, seasonal closures): /hotels/*.html
-- Guide — when and why Alpine family hotels close between seasons: /articles/kids-club-hotel-closures-ski-season.html
-- Guide — how to choose a kids' club hotel by children's age: /articles/how-to-choose-kids-club-age-range.html
-- Guide — ski season vs. summer for families at Alpine hotels: /articles/ski-season-vs-summer-for-families.html
+- Search / full hotel index (filter by country, region, budget, activity, airport): /
+- About the site and data methodology: /about
+- Regional hubs: /regions/austrian-alps, /regions/austrian-lakes, /regions/dolomites-south-tyrol, /regions/italian-alps-trentino, /regions/adriatic-coast-italy, /regions/austrian-alps-salzburg, /regions/austrian-alps-styria, /regions/german-alps-allgau, /regions/german-alps-bavaria, /regions/black-forest-germany, /regions/swiss-alps-graubunden, /regions/swiss-alps-valais
+- Individual hotel profiles (kids'-club hours, age range, staff language, nearest airport, seasonal closures): /hotels/*
+- Guide — when and why Alpine family hotels close between seasons: /articles/kids-club-hotel-closures-ski-season
+- Guide — how to choose a kids' club hotel by children's age: /articles/how-to-choose-kids-club-age-range
+- Guide — ski season vs. summer for families at Alpine hotels: /articles/ski-season-vs-summer-for-families
 
 ## Data fields per hotel profile
 

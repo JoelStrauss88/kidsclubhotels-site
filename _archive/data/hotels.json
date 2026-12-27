@@ -1296,46 +1296,6 @@
     "booking_com_url": "https://www.booking.com/hotel/ch/tschuggen-grand-hotel.en.html?aid=YOUR_BOOKING_AID"
   },
   {
-    "name": "Walliserhof Grand-Hotel & Spa",
-    "slug": "walliserhof-grand-hotel-saas-fee",
-    "image_url": "https://www.walliserhof-saasfee.ch/assets/img/3a9a9366/BS_welcomeritual_1772382170_0_200_3834_2160_0_800.webp",
-    "brand": "Relais & Châteaux",
-    "country": "Switzerland",
-    "area": "Swiss Alps (Valais)",
-    "subregion": "Saas-Fee, Valais",
-    "quality_tier": "Premium Plus",
-    "activity_tags": [
-      "Skiing",
-      "Spa",
-      "Baby-focused"
-    ],
-    "airport": {
-      "primary": "Geneva (GVA)",
-      "alt": "Zurich (ZRH)"
-    },
-    "transport_note": "Geneva (GVA) is the natural gateway for the Valais — 1.5–2 hrs to the main resorts by rail or car. Zurich (ZRH) is better for the eastern Valais.",
-    "kids_club": {
-      "ages": "2+ years",
-      "hours": "Summer childcare programme with varied weekly schedule; CHF 35/hr",
-      "staff_languages": "German, French, English",
-      "status": "confirmed"
-    },
-    "closure_note": "Appears to operate year-round — summer/shoulder season confirmed approximately 13 June–31 October; winter from mid-December. Note: the Saas-Fee mountain cable cars are closed 19 April–13 June 2026, limiting ski access during this period. No full hotel closure confirmed. Confirmed from walliserhof-saasfee.ch.",
-    "profile_source": "https://www.walliserhof-saasfee.ch/en-us/",
-    "booking": {
-      "type": "Direct hotel website",
-      "note": ""
-    },
-    "lat": 46.104,
-    "lng": 7.934,
-    "budget_tier": "€€€",
-    "budget_est": "€400–800",
-    "review_score": 9.1,
-    "review_count": 520,
-    "review_label": "Exceptional",
-    "booking_com_url": "https://www.booking.com/hotel/ch/walliserhof-grand-hotel-spa-saas-fee.en.html?aid=YOUR_BOOKING_AID"
-  },
-  {
     "name": "Center Parcs De Huttenheugte",
     "slug": "center-parcs-de-huttenheugte",
     "brand": "Center Parcs Europe",
