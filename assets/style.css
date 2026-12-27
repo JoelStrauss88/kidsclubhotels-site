@@ -812,37 +812,38 @@ table.compare th {
   font-weight: 600;
 }
 
-/* ── STATIC PAGES (About, Partner) ───────────────────────────────── */
-.static-page {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 48px 32px 80px;
+/* ── CAR RENTAL CTA ───────────────────────────────────────────────── */
+.car-rental-cta {
+  background: var(--green-pale);
+  border-left: 3px solid var(--green-light);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 20px 0;
 }
 
-.static-page h1 {
-  font-size: 2rem;
+.car-rental-cta p { margin-bottom: 0; }
+
+.cta-inline {
   color: var(--green-dark);
-  margin-bottom: 20px;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.static-page h2 {
-  font-size: 1.3rem;
-  color: var(--green-dark);
-  margin-top: 36px;
-  margin-bottom: 12px;
-}
+.cta-inline:hover { color: var(--green-light); }
 
-.static-page p, .static-page li {
-  color: var(--muted);
-  font-size: 0.97rem;
-  line-height: 1.7;
-  margin-bottom: 12px;
-}
+/* ── ARTICLE STYLES ───────────────────────────────────────────────── */
+.article-body { max-width: 740px; }
+.article-body h2 { margin: 32px 0 12px; font-size: 1.3rem; color: var(--green-dark); }
+.article-body h3 { margin: 24px 0 8px; font-size: 1.1rem; color: var(--green-dark); }
+.article-body ul, .article-body ol { padding-left: 24px; margin-bottom: 16px; }
+.article-body li { margin-bottom: 8px; }
+.article-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
 
-.static-page ul { padding-left: 20px; }
-
-.static-page a { color: var(--green-light); }
+/* ── ABOUT PAGE ───────────────────────────────────────────────────── */
+.about-body { max-width: 740px; }
+.about-body h2 { margin: 32px 0 12px; font-size: 1.3rem; color: var(--green-dark); }
+.about-body p { margin-bottom: 16px; }
 
 /* ── RESPONSIVE ───────────────────────────────────────────────────── */
 @media (max-width: 768px) {

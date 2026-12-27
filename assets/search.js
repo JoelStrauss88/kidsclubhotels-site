@@ -23,12 +23,6 @@
     return 'score-grey';
   }
 
-  /* ── Base path (injected by generate.py for subdirectory hosting) ── */
-  const basePath = (function() {
-    const el = document.getElementById('site-base-path');
-    return el ? el.textContent.trim() : '';
-  })();
-
   /* ── Card HTML ── */
   function cardHtml(h) {
     const tags = (h.activity_tags || []).map(t => `<li class="tag">${t}</li>`).join('');
@@ -41,7 +35,7 @@
       ${img}
       <div class="card-body">
         <div class="card-meta-row">${scoreBadge}${budgetBadge}</div>
-        <h3><a href="${basePath}/hotels/${h.slug}.html">${h.name}</a></h3>
+        <h3><a href="hotels/${h.slug}.html">${h.name}</a></h3>
         <p class="card-location">${h.subregion}, ${h.country} · ${h.area}</p>
         <ul class="tag-list">${tags}</ul>
         <p class="note">✈ ${h.airport.primary} &nbsp;·&nbsp; Kids' club: ${h.kids_club.status}</p>
@@ -127,7 +121,7 @@
     rankingsEl.innerHTML = sorted.map((h, i) => {
       const cls = scoreClass(h.review_score);
       return `
-        <a href="${basePath}/hotels/${h.slug}.html" style="text-decoration:none">
+        <a href="hotels/${h.slug}.html" style="text-decoration:none">
           <div class="rank-card">
             <div class="rank-number">#${i + 1}</div>
             <div class="rank-name">${h.name}</div>
@@ -179,9 +173,12 @@
       marker.bindPopup(`
         <strong>${h.name}</strong><br>
         ${h.subregion}<br>
-        <a href="${basePath}/hotels/${h.slug}.html">View profile &rarr;</a>
+        <a href="hotels/${h.slug}.html">View profile &rarr;</a>
       `);
     });
+
+    // Ensure Leaflet recalculates container size after layout settles
+    setTimeout(() => map.invalidateSize(), 100);
   }
 
   /* ── Init ── */
