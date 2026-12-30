@@ -858,3 +858,10 @@ table.compare th {
   .footer-nav { align-items: flex-start; }
   .blog-grid { grid-template-columns: 1fr; }
 }
+
+/* ── LOCATION PHOTOS ──────────────────────────────────────────────── */
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(18, 38, 40, 0.62); }
+.hotel-photo { margin: 0 0 24px; }
+.hotel-photo .hotel-hero-img { margin-bottom: 8px; }
+.hotel-photo figcaption { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }

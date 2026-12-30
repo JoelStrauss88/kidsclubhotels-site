@@ -29,7 +29,7 @@
     const score = h.review_score || null;
     const scoreBadge = score ? `<span class="score-badge ${scoreClass(score)}">${score.toFixed(1)}</span>` : '';
     const budgetBadge = h.budget_tier ? `<span class="budget-badge">${h.budget_tier} · ${h.budget_est}</span>` : '';
-    const img = h.image_url ? `<img class="card-img" src="${h.image_url}" alt="${h.name}" loading="lazy">` : '';
+    const img = h.image_url ? `<img class="card-img" src="${h.image_url}" alt="${h.image_alt || ''}" width="500" height="333" loading="lazy">` : '';
     return `
     <article class="card">
       ${img}
