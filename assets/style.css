@@ -1,4 +1,4 @@
-/* Family Hotels Europe — Premium Nature-Inspired Design */
+/* Kids Club Stay — Premium Nature-Inspired Design */
 
 :root {
   --green-dark: #1E4035;
@@ -865,3 +865,57 @@ table.compare th {
 .hotel-photo { margin: 0 0 24px; }
 .hotel-photo .hotel-hero-img { margin-bottom: 8px; }
 .hotel-photo figcaption { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+/* ── DECEMBER 2026 UPDATE ─────────────────────────────────────────── */
+.card[hidden] { display: none; }
+.site-header { min-height: 64px; height: auto; padding-top: 10px; padding-bottom: 10px; gap: 12px; }
+.logo-sub { display: block; font-size: 0.72rem; font-weight: 400; letter-spacing: 0; color: rgba(255,255,255,0.78); }
+main.home { max-width: none; margin: 0; padding: 0; }
+main.home p { margin-bottom: 0; }
+main.home .hero-sub { margin-bottom: 36px; }
+main.home .section-sub { margin-bottom: 32px; }
+main.home #result-count { margin-bottom: 20px; }
+main.home .contact-section p { margin-bottom: 24px; }
+main.home h1 { color: #fff; font-size: clamp(1.8rem, 4vw, 3rem); }
+main.home .contact-section .btn-primary { color: #fff; }
+.card p { margin-bottom: 0; }
+.card .tag-list { margin-top: auto; }
+.card .score-badge { font-size: 0.95rem; }
+.card { min-width: 0; }
+.hotel-summary { font-size: 1.05rem; margin-bottom: 32px; max-width: 68ch; }
+.hotel-profile section h3 { font-size: 1rem; color: var(--green-dark); margin: 18px 0 4px; }
+.score-table th[scope=col] { width: auto; }
+.link-list { padding-left: 20px; margin-bottom: 12px; }
+.link-list a, .hotel-profile section p a:not(.cta) { color: var(--green-dark); }
+.regions-section { padding: 0 0 72px; background: #fff; }
+.region-links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.region-links a { display: inline-block; padding: 10px 18px; border: 1px solid var(--border); border-radius: 24px; color: var(--green-dark); text-decoration: none; font-weight: 500; }
+.region-links a:hover { background: var(--green-pale); }
+.rank-link { text-decoration: none; display: flex; }
+.table-scroll { overflow-x: auto; margin-bottom: 12px; }
+main > h2 { margin-top: 32px; }
+.footer-nav a { padding: 4px 0; }
+.footer-bottom { color: rgba(255,255,255,0.72); }
+.rank-number { color: #8a9a90; }
+:root { --muted: #59675f; }
+.hotel-photo { margin-bottom: 20px; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid #e0a93b; outline-offset: 2px; }
+@media (max-width: 768px) {
+  .site-header { flex-wrap: wrap; }
+  .site-header nav { flex-wrap: wrap; margin-left: -10px; }
+  .site-header nav a { padding: 8px 10px; }
+  .search-bar-wrap select, .search-bar-wrap .activities-btn, .search-btn { width: 100%; min-height: 44px; flex: none; }
+  main { padding: 28px 20px 48px; }
+  .hotel-profile { padding: 28px 20px 48px; }
+  .fact-table th { width: 38%; }
+  .hotel-hero-img { height: 220px; }
+}
+@media (max-width: 768px) {
+  table.compare { display: block; overflow-x: auto; }
+  .table-scroll table.compare { min-width: 640px; display: table; }
+}
+.card h3 { flex: none; }
+main table a, main .note a { color: var(--green-dark); }
+@media (min-width: 769px) {
+  .footer-nav { display: grid; grid-template-columns: repeat(2, auto); justify-content: end; gap: 6px 40px; align-items: start; }
+}

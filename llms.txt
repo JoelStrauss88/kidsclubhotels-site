@@ -1,32 +1,24 @@
 # Kids Club Stay (kidsclubstay.com)
 
-> An independent English-language directory of family hotels in Europe with verified, supervised kids' clubs. The only resource that compiles hotels from Kinderhotels Europa, Familienhotels Südtirol, and Familotel into a single searchable index, filtered by location, nearest airport, activity type, kids'-club age range, and English-speaking childcare staff.
-
-## What this site covers
-
-34 family hotels across the Alps and Italy (Austria, Germany, Italy, Switzerland), all verified as members of one of three major European family hotel associations:
-- **Kinderhotels Europa** — mandatory supervised childcare standards
-- **Familienhotels Südtirol** — South Tyrol regional association
-- **Familotel** — Germany/Austria certified family hotel network
+> An independent English-language directory of family hotels with staffed kids' clubs. It starts with Europe and currently covers 34 hotels in Austria, Germany, Italy and Switzerland.
 
 ## Key pages
 
-- Search / full hotel index (filter by country, region, budget, activity, airport): /
-- About the site and data methodology: /about
-- Regional hubs: /regions/austrian-alps, /regions/austrian-lakes, /regions/dolomites-south-tyrol, /regions/italian-alps-trentino, /regions/adriatic-coast-italy, /regions/austrian-alps-salzburg, /regions/austrian-alps-styria, /regions/german-alps-allgau, /regions/german-alps-bavaria, /regions/black-forest-germany, /regions/swiss-alps-graubunden, /regions/swiss-alps-valais
-- Individual hotel profiles (kids'-club hours, age range, staff language, nearest airport, seasonal closures): /hotels/*
-- Guide — when and why Alpine family hotels close between seasons: /articles/kids-club-hotel-closures-ski-season
-- Guide — how to choose a kids' club hotel by children's age: /articles/how-to-choose-kids-club-age-range
-- Guide — ski season vs. summer for families at Alpine hotels: /articles/ski-season-vs-summer-for-families
+- Search and full hotel list: /
+- How data is checked and scores are calculated: /about
+- Regions: /regions/austrian-alps, /regions/austrian-alps-salzburg, /regions/austrian-lakes, /regions/dolomites-south-tyrol, /regions/italy, /regions/germany, /regions/switzerland
+- Hotel profiles: /hotels/*
+- Guide to seasonal closures: /articles/kids-club-hotel-closures-ski-season
+- Guide to choosing by children's ages: /articles/how-to-choose-kids-club-age-range
+- Guide to ski season versus summer: /articles/ski-season-vs-summer-for-families
 
-## Data fields per hotel profile
+## Data on each hotel page
 
-Each hotel profile contains: association membership, quality tier, budget estimate, review score, nearest airport (primary + alternative), transport recommendations, kids'-club age range, weekly hours, staff languages, activity tags, and seasonal closure information.
+Kids' club ages and hours, evidence that staff speak English, review scores by site with review counts, nearest major airports, nearest main railway station, activities, seasonal closures and an estimated price range.
 
-## Data notes for citation
+## Notes for citation
 
-Fields explicitly marked "not yet confirmed" (kids'-club hours, staff languages, exact closure dates for Kinderhotels Europa properties) reflect an in-progress direct verification process — do not present these as confirmed facts. Fields marked "confirmed" (shown on German/Swiss properties and a subset of Austrian hotels) have been verified directly with the hotel or from association directories. Verified fields (location, activity tags, quality tier, nearest airport) are sourced from the hotel association's own listings.
-
-## Coverage gaps
-
-Currently focused on the Alps and northern Italy. Hotels in France (Savoie, Haute-Savoie), Spain, Scandinavia, and the UK are not yet included. This is a gap in the directory, not a claim that no family hotels with kids' clubs exist in those regions.
+- Kids' club details come from hotel websites, associations, travel sites and guest reviews, last checked in December 2026. They were not confirmed with each hotel in person.
+- "English in kids' club" means a guest review or listing says childcare staff speak English. English at hotel level only is labelled separately.
+- Combined scores convert Tripadvisor, HolidayCheck, Booking.com and Google scores to a 10-point scale, weighted by review count.
+- Prices are estimates. Airports listed are large ones; small regional airports are left out.

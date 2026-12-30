@@ -5,7 +5,6 @@
   const data = JSON.parse(document.getElementById('hotel-data').textContent);
 
   /* ── Elements ── */
-  const resultsEl   = document.getElementById('results');
   const countEl     = document.getElementById('result-count');
   const areaEl      = document.getElementById('area');
   const countryEl   = document.getElementById('country');
@@ -14,34 +13,9 @@
   const actBtn      = document.getElementById('activities-btn');
   const actPanel    = document.getElementById('activities-panel');
   const searchBtn   = document.getElementById('search-btn');
-  const rankingsEl  = document.getElementById('rankings');
 
-  /* ── Score badge class ── */
-  function scoreClass(score) {
-    if (score >= 9.0) return 'score-green';
-    if (score >= 8.0) return 'score-teal';
-    return 'score-grey';
-  }
-
-  /* ── Card HTML ── */
-  function cardHtml(h) {
-    const tags = (h.activity_tags || []).map(t => `<li class="tag">${t}</li>`).join('');
-    const score = h.review_score || null;
-    const scoreBadge = score ? `<span class="score-badge ${scoreClass(score)}">${score.toFixed(1)}</span>` : '';
-    const budgetBadge = h.budget_tier ? `<span class="budget-badge">${h.budget_tier} · ${h.budget_est}</span>` : '';
-    const img = h.image_url ? `<img class="card-img" src="${h.image_url}" alt="${h.image_alt || ''}" width="500" height="333" loading="lazy">` : '';
-    return `
-    <article class="card">
-      ${img}
-      <div class="card-body">
-        <div class="card-meta-row">${scoreBadge}${budgetBadge}</div>
-        <h3><a href="hotels/${h.slug}.html">${h.name}</a></h3>
-        <p class="card-location">${h.subregion}, ${h.country} · ${h.area}</p>
-        <ul class="tag-list">${tags}</ul>
-        <p class="note">✈ ${h.airport.primary} &nbsp;·&nbsp; Kids' club: ${h.kids_club.status}</p>
-      </div>
-    </article>`;
-  }
+  /* Cards are in the page HTML; this script only shows, hides and counts them. */
+  const cards = new Map(Array.from(document.querySelectorAll('#results .card')).map(c => [c.dataset.slug, c]));
 
   /* ── Active filter values ── */
   function currentFilters() {
@@ -58,33 +32,35 @@
   /* ── Render results ── */
   function render() {
     const { area, country, budget, englishOnly, activities } = currentFilters();
+    let shown = 0;
 
-    const filtered = data.filter(h => {
-      if (area    && h.area    !== area)    return false;
-      if (country && h.country !== country) return false;
-      if (budget  && h.budget_tier !== budget) return false;
-      if (englishOnly && h.kids_club.status !== 'confirmed-english') return false;
-      if (activities.length && !activities.some(a => (h.activity_tags || []).includes(a))) return false;
-      return true;
+    data.forEach(h => {
+      const match =
+        (!area || h.area === area) &&
+        (!country || h.country === country) &&
+        (!budget || h.budget_tier === budget) &&
+        (!englishOnly || h.kids_club.english === 'club') &&
+        (!activities.length || activities.some(a => (h.activity_tags || []).includes(a)));
+      const card = cards.get(h.slug);
+      if (card) card.hidden = !match;
+      if (match) shown++;
     });
 
-    if (resultsEl) {
-      resultsEl.innerHTML = filtered.map(cardHtml).join('');
+    if (!countEl) return;
+    let text = shown === 0
+      ? 'No hotels match these filters. Try removing one.'
+      : `${shown} of ${data.length} hotels match.`;
+    if (englishOnly && shown > 0) {
+      text += ' English is based on guest reviews and listings, so confirm it with the hotel.';
     }
-
-    if (countEl) {
-      if (englishOnly && filtered.length === 0) {
-        countEl.textContent = `0 hotels have confirmed English-speaking kids'-club staff yet — this is being verified hotel-by-hotel. Uncheck the filter to see all ${data.length} hotels.`;
-      } else {
-        countEl.textContent = `${filtered.length} of ${data.length} hotels match.`;
-      }
-    }
+    countEl.textContent = text;
   }
 
   /* ── Activities toggle ── */
   if (actBtn && actPanel) {
     actBtn.addEventListener('click', () => {
       const hidden = actPanel.hasAttribute('hidden');
+      actBtn.setAttribute('aria-expanded', String(hidden));
       if (hidden) {
         actPanel.removeAttribute('hidden');
         actBtn.textContent = 'Activities ▴';
@@ -113,29 +89,6 @@
       render();
     }
   });
-
-  /* ── Rankings ── */
-  function renderRankings() {
-    if (!rankingsEl) return;
-    const sorted = [...data].sort((a, b) => b.review_score - a.review_score).slice(0, 8);
-    rankingsEl.innerHTML = sorted.map((h, i) => {
-      const cls = scoreClass(h.review_score);
-      return `
-        <a href="hotels/${h.slug}.html" style="text-decoration:none">
-          <div class="rank-card">
-            <div class="rank-number">#${i + 1}</div>
-            <div class="rank-name">${h.name}</div>
-            <div class="rank-meta">${h.subregion}</div>
-            <div class="rank-bottom">
-              <span class="score-badge ${cls}" style="font-size:0.9rem;padding:4px 10px;">
-                ${h.review_score.toFixed(1)}
-              </span>
-              <span class="budget-badge">${h.budget_est || ''}</span>
-            </div>
-          </div>
-        </a>`;
-    }).join('');
-  }
 
   /* ── Leaflet map ── */
   function initMap() {
@@ -169,11 +122,11 @@
 
     data.forEach(h => {
       if (!h.lat || !h.lng) return;
-      const marker = L.marker([h.lat, h.lng], { icon: greenIcon() }).addTo(map);
+      const marker = L.marker([h.lat, h.lng], { icon: greenIcon(), title: h.name, alt: h.name }).addTo(map);
       marker.bindPopup(`
         <strong>${h.name}</strong><br>
         ${h.subregion}<br>
-        <a href="hotels/${h.slug}.html">View profile &rarr;</a>
+        <a href="/hotels/${h.slug}">View profile &rarr;</a>
       `);
     });
 
@@ -182,8 +135,7 @@
   }
 
   /* ── Init ── */
-  render();
-  renderRankings();
+  if (document.querySelector('.hero input:checked') || (areaEl && areaEl.value) || (countryEl && countryEl.value) || (budgetEl && budgetEl.value)) render();
 
   // Map init — wait for Leaflet if loading async
   if (typeof L !== 'undefined') {
